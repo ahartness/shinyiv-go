@@ -8,10 +8,17 @@ Open `index.html` in a modern browser, or serve the folder with any static file 
 
 ## Deploy to GitHub Pages
 
-1. Push this folder to a GitHub repository.
-2. In **Settings → Pages**, select **Deploy from a branch**.
-3. Choose your main branch and the repository root, then save.
+The workflow in `.github/workflows/deploy-pages.yml` publishes the app whenever
+the `main` branch is updated. It uploads only the three application files, so
+browser-export backups and other repository files are not published.
 
-GitHub Pages will publish the site at its assigned Pages URL. Catch data stays private to each browser/device. Use **Export** occasionally and **Import** on another browser to move your collection.
+To enable the first deployment, open **Settings → Pages** in GitHub and choose
+**GitHub Actions** as the source. You can follow deployments from the
+**Actions** tab. The site will be available at:
+
+https://ahartness.github.io/shinyiv-go/
+
+Catch data stays private to each browser/device. Use **Export** occasionally and
+**Import** on another browser to move your collection.
 
 The app uses public shiny sprites and the National Pokédex catalog from PokeAPI. All application code and collection storage are static/browser-side. If the catalog service is unavailable, the built-in Kanto and Johto list remains usable.
