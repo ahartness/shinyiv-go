@@ -1,0 +1,760 @@
+:root {
+  --ink: #171b24;
+  --muted: #747b8a;
+  --paper: #f8f7f2;
+  --card: #fffefa;
+  --line: #e7e5df;
+  --accent: #e85978;
+  --accent2: #8858d5;
+  --shadow: 0 10px 25px rgba(26, 29, 38, 0.07);
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 280px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font:
+    10px "DM Mono",
+    monospace;
+}
+.progress-labels strong {
+  color: var(--accent);
+  font-size: 12px;
+}
+.hundo-progress-label {
+  margin-top: 13px;
+}
+.hundo-progress-label strong {
+  color: var(--accent2);
+}
+.hundo-progress div {
+  background: linear-gradient(90deg, var(--accent2), #b490f4);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16.5px Outfit,
+    system-ui,
+    sans-serif;
+  min-height: 100vh;
+}
+body.night {
+  --ink: #edf0f6;
+  --muted: #a0a7b6;
+  --paper: #10131a;
+  --card: #171c26;
+  --line: #2c3340;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+}
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.18;
+  z-index: -1;
+}
+.orb-one {
+  width: 350px;
+  height: 350px;
+  background: #ee7e99;
+  top: -100px;
+  left: -140px;
+}
+.orb-two {
+  width: 400px;
+  height: 400px;
+  background: #795bd5;
+  right: -180px;
+  top: 25%;
+}
+main {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 32px;
+}
+.topbar {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand span span {
+  color: var(--accent);
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 7px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #f89b7c);
+  color: #fff;
+  font-size: 17px;
+  vertical-align: middle;
+}
+.header-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.icon-button,
+.text-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 12px;
+  font: 500 12px Outfit;
+  cursor: pointer;
+}
+.icon-button {
+  font-size: 18px;
+  padding: 0;
+  width: 34px;
+}
+.text-button:hover,
+.icon-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.import-label {
+  display: flex;
+  align-items: center;
+}
+.import-label input {
+  display: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.7fr 0.7fr;
+  gap: 60px;
+  align-items: center;
+  padding: 72px 8% 70px 6%;
+  margin: 15px 0 26px;
+  border-radius: 28px;
+  background: linear-gradient(115deg, #f2e9e8 0%, #f7eee8 48%, #e9e6f5 100%);
+  overflow: hidden;
+}
+.night .hero {
+  background: linear-gradient(115deg, #2b2026, #25212d);
+}
+.eyebrow {
+  font:
+    500 10px "DM Mono",
+    monospace;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+.hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -3px;
+  margin: 0 0 20px;
+}
+.hero h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: var(--accent2);
+}
+.intro {
+  max-width: 390px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 15px;
+  margin: 0 0 28px;
+}
+.progress-line {
+  width: 280px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.night .progress-line {
+  background: #3b4050;
+}
+.progress-line div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), #ffad74);
+  border-radius: 4px;
+  transition: width 0.35s;
+}
+.progress-copy {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 11px 0 0;
+}
+.progress-copy strong {
+  color: var(--ink);
+}
+.progress-copy span {
+  margin: 0 4px;
+}
+.hero-card {
+  position: relative;
+  text-align: center;
+  min-height: 218px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hero-card::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px dashed rgba(136, 88, 213, 0.35);
+  border-radius: 50%;
+  animation: spin 25s linear infinite;
+}
+.hero-card img {
+  width: 142px;
+  height: 142px;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 10px 8px rgba(44, 34, 83, 0.18));
+}
+.hero-card p {
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+.hero-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.tiny-label {
+  font: 500 9px "DM Mono";
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  z-index: 1;
+}
+.sparkle {
+  position: absolute;
+  color: #fff;
+  top: 22px;
+  right: 18%;
+  font-size: 25px;
+  z-index: 1;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.controls {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 45px;
+}
+.search {
+  height: 45px;
+  max-width: 335px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 11px;
+  color: var(--muted);
+}
+.search span {
+  font-size: 24px;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 14px Outfit;
+  color: var(--ink);
+}
+.search:focus-within {
+  border-color: var(--accent);
+}
+.filter-group {
+  display: flex;
+  gap: 5px;
+  background: rgba(125, 125, 125, 0.08);
+  padding: 4px;
+  border-radius: 10px;
+}
+.filter {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px Outfit;
+  cursor: pointer;
+}
+.filter span {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: 3px;
+}
+.filter.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.sort-button {
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font: 500 12px Outfit;
+  cursor: pointer;
+}
+.sort-button .sort-icon {
+  font-size: 16px;
+  margin-left: 4px;
+}
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+.section-heading h2 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 0;
+}
+.section-heading .eyebrow {
+  margin-bottom: 5px;
+}
+.section-heading > p {
+  font: 11px "DM Mono";
+  color: var(--muted);
+  margin: 0;
+}
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  gap: 12px;
+}
+.pokemon-card {
+  position: relative;
+  min-height: 190px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.pokemon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: #d2ccd5;
+}
+.pokemon-card .number {
+  font: 11px "DM Mono";
+  color: var(--muted);
+}
+.pokemon-card img {
+  display: block;
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  margin: 2px auto 3px;
+  filter: grayscale(1) opacity(0.64);
+  transition: 0.2s;
+}
+.pokemon-card .name {
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+}
+.pokemon-card .type {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.pokemon-card .caught-mark {
+  display: none;
+  color: #fff;
+  background: var(--accent);
+  height: 21px;
+  width: 21px;
+  border-radius: 50%;
+  place-items: center;
+  font-size: 12px;
+}
+.pokemon-card.caught {
+  border-color: #edc5d0;
+  background: linear-gradient(145deg, var(--card), #fff6f7);
+}
+.night .pokemon-card.caught {
+  background: linear-gradient(145deg, var(--card), #251b26);
+}
+.pokemon-card.caught img {
+  filter: drop-shadow(0 5px 5px rgba(220, 70, 109, 0.2));
+}
+.pokemon-card.caught .caught-mark {
+  display: grid;
+}
+.empty-state {
+  text-align: center;
+  padding: 70px 0;
+  color: var(--muted);
+}
+.empty-state span {
+  font-size: 32px;
+}
+.empty-state h3 {
+  color: var(--ink);
+  margin: 8px;
+}
+.empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+footer {
+  text-align: center;
+  padding: 70px 15px 28px;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer span {
+  color: var(--accent);
+}
+dialog {
+  border: 0;
+  padding: 0;
+  width: min(720px, 92vw);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+}
+dialog::backdrop {
+  background: rgba(14, 16, 24, 0.54);
+  backdrop-filter: blur(4px);
+}
+.dialog-close {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 29px;
+  cursor: pointer;
+}
+.dialog-art {
+  position: relative;
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f6d9e1, #e5dcf5);
+}
+.night .dialog-art {
+  background: linear-gradient(145deg, #382533, #25203a);
+}
+.dialog-art img {
+  width: 265px;
+  height: 265px;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 17px 12px rgba(61, 26, 73, 0.2));
+}
+.dialog-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px dashed rgba(128, 78, 176, 0.45);
+  border-radius: 50%;
+}
+.dialog-content {
+  padding: 28px 35px 35px;
+}
+.dialog-content h2 {
+  font-size: 38px;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+.types {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 25px;
+}
+.type-pill {
+  font: 10px "DM Mono";
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: rgba(136, 88, 213, 0.12);
+  color: var(--accent2);
+}
+.capture-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+.capture-info label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 10px "DM Mono";
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.capture-info input,
+.capture-info textarea {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: 13px Outfit;
+  resize: vertical;
+}
+.catch-button {
+  width: 100%;
+  height: 45px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 14px Outfit;
+  cursor: pointer;
+}
+.catch-button.is-caught {
+  background: #353b49;
+}
+.night .catch-button.is-caught {
+  background: #6f7688;
+}
+@media (max-width: 700px) {
+  main {
+    padding: 0 16px;
+  }
+  .topbar {
+    height: 70px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 46px 28px 30px;
+    gap: 10px;
+  }
+  .hero-card {
+    min-height: 160px;
+  }
+  .hero-card::before {
+    width: 145px;
+    height: 145px;
+  }
+  .hero-card img {
+    width: 115px;
+    height: 115px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+  }
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .filter-group {
+    flex: 1;
+  }
+  .sort-button {
+    margin-left: auto;
+  }
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .dialog-art {
+    min-height: 240px;
+  }
+  .dialog-art img {
+    width: 200px;
+    height: 200px;
+  }
+  .capture-info {
+    grid-template-columns: 1fr;
+  }
+  .dialog-content {
+    padding: 23px;
+  }
+  .header-actions .text-button {
+    padding: 0 8px;
+  }
+  .section-heading h2 {
+    font-size: 24px;
+  }
+}
+.catch-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.hundo-button {
+  background: var(--accent2);
+}
+.pokemon-card .hundo-mark {
+  display: none;
+  color: #fff;
+  background: var(--accent2);
+  height: 21px;
+  min-width: 27px;
+  padding: 0 4px;
+  border-radius: 11px;
+  place-items: center;
+  font: 9px "DM Mono";
+}
+.pokemon-card.hundo .hundo-mark {
+  display: grid;
+}
+.pokemon-card.hundo {
+  border-color: #d6c5f1;
+}
+.pokemon-card.hundo:not(.caught) {
+  background: linear-gradient(145deg, var(--card), #f8f4ff);
+}
+.night .pokemon-card.hundo:not(.caught) {
+  background: linear-gradient(145deg, var(--card), #201c2b);
+}
+.pokemon-card.complete {
+  border-color: #e2b44b;
+  background: linear-gradient(145deg, #fffdf6, #fff3cd);
+}
+.night .pokemon-card.complete {
+  background: linear-gradient(145deg, #2b2923, #332919);
+}
+.card-main {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.status-badges {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.complete-mark {
+  display: none;
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #dca92f;
+  color: #fff;
+  font: 700 8px "DM Mono";
+  letter-spacing: 0.3px;
+}
+.pokemon-card.complete .complete-mark {
+  display: block;
+}
+.quick-actions {
+  position: absolute;
+  display: flex;
+  gap: 5px;
+  left: 50%;
+  bottom: 11px;
+  transform: translate(-50%, 14px);
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+  z-index: 2;
+}
+.pokemon-card:hover .quick-actions,
+.pokemon-card:focus-within .quick-actions {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.quick-actions button {
+  width: 39px;
+  height: 35px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 14px Outfit;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+.quick-actions button + button {
+  background: var(--accent2);
+  font: 500 11px "DM Mono";
+}
+.quick-actions button:hover {
+  filter: brightness(1.08);
+}
+.region-select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font: 11px "DM Mono";
+}
+.region-select select {
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 0 8px;
+  color: var(--ink);
+  font: 500 12px Outfit;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

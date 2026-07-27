@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151f" />
+    <title>ShinyIV GO</title>
+    <link rel="preconnect" href="https://pokeapi.co" />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <main>
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="ShinyIV GO home"
+          ><span class="brand-mark">✦</span
+          ><span>Shiny<span>IV</span> GO</span></a
+        >
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="themeButton"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+          >
+            ☼
+          </button>
+          <button class="text-button" id="backupButton">Export</button>
+          <label class="text-button import-label"
+            >Import<input
+              id="importInput"
+              type="file"
+              accept="application/json"
+          /></label>
+        </div>
+      </header>
+
+      <section class="hero" id="top">
+        <div>
+          <p class="eyebrow">PERSONAL POKÉMON GO TRACKER</p>
+          <h1>My Pokémon GO<br /><em>Collection</em></h1>
+          <p class="intro">
+            Keep track of your shiny Pokémon and perfect 100 IV catches.
+          </p>
+          <div class="progress-labels">
+            <span>Shiny progress</span><strong id="shinyPercent">0%</strong>
+          </div>
+          <div class="progress-line"><div id="progressFill"></div></div>
+          <div class="progress-labels hundo-progress-label">
+            <span>100 IV progress</span><strong id="hundoPercent">0%</strong>
+          </div>
+          <div class="progress-line hundo-progress">
+            <div id="hundoProgressFill"></div>
+          </div>
+          <p class="progress-copy">
+            <strong id="shinyCount">0</strong> shiny species <span>·</span>
+            <strong id="hundoCount">0</strong> perfect 100 IVs
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="sparkle">✦</div>
+          <span class="tiny-label">LATEST ADDITION</span>
+          <img
+            id="latestSprite"
+            width="142"
+            height="142"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/25.png"
+            alt="Latest shiny Pokémon"
+          />
+          <p id="latestName">Your next shiny</p>
+          <small id="latestMeta">is waiting out there</small>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Pokedex controls">
+        <label class="search"
+          ><span>⌕</span
+          ><input
+            id="searchInput"
+            type="search"
+            placeholder="Search Pokémon or number..."
+            autocomplete="off"
+        /></label>
+        <div class="filter-group" id="filters">
+          <button class="filter active" data-filter="all" aria-pressed="true">
+            All <span id="allTotal"></span>
+          </button>
+          <button class="filter" data-filter="shiny" aria-pressed="false">
+            Shiny <span id="filterShiny">0</span>
+          </button>
+          <button class="filter" data-filter="hundo" aria-pressed="false">
+            100 IV <span id="filterHundo">0</span>
+          </button>
+        </div>
+        <label class="region-select"
+          ><span>Region</span
+          ><select id="regionFilter" aria-label="Filter by region">
+            <option value="all">All regions</option>
+            <option value="kanto">Kanto</option>
+            <option value="johto">Johto</option>
+            <option value="hoenn">Hoenn</option>
+            <option value="sinnoh">Sinnoh</option>
+            <option value="unova">Unova</option>
+            <option value="kalos">Kalos</option>
+            <option value="alola">Alola</option>
+            <option value="galar">Galar</option>
+            <option value="paldea">Paldea</option>
+          </select></label
+        >
+        <button id="sortButton" class="sort-button">
+          <span id="sortLabel"># Number</span
+          ><span class="sort-icon" aria-hidden="true">↕</span>
+        </button>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="regionHeading">ALL AVAILABLE REGIONS</p>
+            <h2>Shiny Pokédex</h2>
+          </div>
+          <p id="resultCount">Loading Pokédex…</p>
+        </div>
+        <div class="pokemon-grid" id="pokemonGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>⌕</span>
+          <h3>Nothing here yet</h3>
+          <p>Try another search or filter.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="pokemonDialog">
+      <button class="dialog-close" id="dialogClose" aria-label="Close">
+        ×
+      </button>
+      <div class="dialog-art">
+        <div class="dialog-glow"></div>
+        <img id="dialogSprite" width="265" height="265" alt="" />
+      </div>
+      <div class="dialog-content">
+        <p class="eyebrow" id="dialogNumber">#001</p>
+        <h2 id="dialogName">Bulbasaur</h2>
+        <div id="dialogTypes" class="types"></div>
+        <div class="capture-info">
+          <label
+            >WHEN DID YOU CATCH IT?<input id="caughtDate" type="date" /></label
+          ><label
+            >NOTES<textarea
+              id="caughtNotes"
+              rows="3"
+              placeholder="A lucky trade? Community Day?"
+            ></textarea>
+          </label>
+        </div>
+        <div class="catch-actions">
+          <button id="toggleShiny" class="catch-button">
+            ✦ Mark shiny caught</button
+          ><button id="toggleHundo" class="catch-button hundo-button">
+            100 Mark perfect IV
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <footer>
+      Made for your sparkle moments <span>✦</span> Data stays in your browser.
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
